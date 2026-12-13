@@ -200,7 +200,7 @@ function headerHtml() {
 }
 
 function footerHtml() {
-  const popular = tools.slice(0, 6);
+  const popular = [toolsBySlug['qr-code-generator'], ...tools.slice(0, 5)];
 
   return `
 <footer class="site-footer">
@@ -456,7 +456,7 @@ function registerPage(url, priority, changefreq) {
 }
 
 function buildHomepage() {
-  const popular = tools.slice(0, 8);
+  const popular = [toolsBySlug['qr-code-generator'], ...tools.slice(0, 7)];
   const recent = tools.slice(-8).reverse();
 
   const bodyHtml = `
@@ -686,6 +686,7 @@ ${adSlot('incontent')}
   <h2>How to use ${esc(t.name)}</h2>
   <ol class="howto-list">${(t.howTo || []).map(step => `<li>${step}</li>`).join('')}</ol>
 </section>
+${t.about ? `<section class="section container prose reveal">${t.about}</section>` : ''}
 ${relatedToolsBlock(t.related, t.slug)}
 <section class="container reveal">${faqBlock(t.faq)}</section>
 `;
@@ -710,8 +711,8 @@ ${relatedToolsBlock(t.related, t.slug)}
     ].filter(Boolean);
 
     writeFile('tools/' + t.slug + '/index.html', layout({
-      title: t.name + ' — Free Online Tool',
-      description: t.description,
+      title: t.seoTitle || t.name + ' — Free Online Tool',
+      description: t.seoDescription || t.description,
       canonicalPath: t.url,
       bodyHtml,
       structuredData,
