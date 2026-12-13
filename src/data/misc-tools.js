@@ -7,6 +7,20 @@ module.exports = [
     keywords: ['qr code generator', 'create qr code online', 'custom qr code', 'wifi qr code', 'whatsapp qr code'],
     related: ['color-converter', 'text-to-slug', 'random-string-generator'],
     usesExternalLib: 'qrcode',
+    seoTitle: 'Free QR Code Generator with Logo, No Sign-Up',
+    seoDescription: 'Make a free QR code with your logo and colors for links, Wi-Fi, WhatsApp, SMS or contact cards. No sign-up. Download as PNG. Made in your browser.',
+    about: `
+      <h2>Free QR code generator with logo and colors</h2>
+      <p>Utoline QR Code Generator makes static QR codes for website links, text, email, phone numbers, Wi-Fi, WhatsApp, SMS and contact cards. You need no account, and your content is not uploaded.</p>
+      <h2>Where you can use it</h2>
+      <ul>
+        <li><strong>Shops and cafés:</strong> a Wi-Fi code on the counter, or a link to your menu.</li>
+        <li><strong>Small businesses:</strong> a WhatsApp code that opens a chat with a ready message.</li>
+        <li><strong>Business cards:</strong> a contact card code with your name, phone and email.</li>
+        <li><strong>Events and posters:</strong> a link to a registration form or location.</li>
+      </ul>
+      <h2>Tips before you print</h2>
+      <p>Use a dark code on a light background, keep the logo small, and scan the printed sample with two different phones. Read our <a href="/guides/how-to-create-a-qr-code/">guide to creating a QR code</a>.</p>`,
     html: `
       <div class="tool-panel qr-tool">
         <p class="hint">Create a scannable QR code in your browser. Your content stays on your device and is not uploaded.</p>
@@ -94,16 +108,18 @@ module.exports = [
             err.hidden=true;wrap.innerHTML='';downloadRow.hidden=true;
             const size=parseInt(value('size')||document.getElementById('qr-size').value,10)||300;
             try{new QRCode(wrap,{text:payload,width:size,height:size,colorDark:document.getElementById('qr-dark').value,colorLight:document.getElementById('qr-light').value,correctLevel:QRCode.CorrectLevel[value('ecc')||document.getElementById('qr-ecc').value]});
-              const canvas=wrap.querySelector('canvas');if(canvas){await drawLogo(canvas);canvas.setAttribute('aria-label','Generated QR code');downloadRow.hidden=false;}else{err.hidden=false;err.textContent='QR generation did not produce an image.';}
+              const canvas=wrap.querySelector('canvas');if(canvas){await drawLogo(canvas);setTimeout(()=>{const im=wrap.querySelector('img');if(im)im.style.display='none';canvas.style.display='block';},100);canvas.setAttribute('aria-label','Generated QR code');downloadRow.hidden=false;}else{err.hidden=false;err.textContent='QR generation did not produce an image.';}
             }catch(e){err.hidden=false;err.textContent='Could not generate QR code: '+(e&&e.message?e.message:'unknown error');}
             resolve();
           },120));});
         });
         document.getElementById('qr-reset').addEventListener('click',function(){typeEl.value='url';renderFields();document.getElementById('qr-size').value='300';document.getElementById('qr-dark').value='#111827';document.getElementById('qr-light').value='#ffffff';document.getElementById('qr-ecc').value='H';document.getElementById('qr-logo').value='';logoData='';wrap.innerHTML='';downloadRow.hidden=true;err.hidden=true;});
-        document.getElementById('qr-download').addEventListener('click',function(){const canvas=wrap.querySelector('canvas');if(!canvas)return;const link=document.createElement('a');link.download='utoline-qr-code.png';link.href=canvas.toDataURL('image/png');link.click();});
+        document.getElementById('qr-download').addEventListener('click',function(){const canvas=wrap.querySelector('canvas');if(!canvas)return;const link=document.createElement('a');link.download='utoline-qr-code.png';const m=Math.round(canvas.width*.1),out=document.createElement('canvas');out.width=out.height=canvas.width+m*2;const c=out.getContext('2d');c.fillStyle=document.getElementById('qr-light').value;c.fillRect(0,0,out.width,out.height);c.drawImage(canvas,m,m);link.href=out.toDataURL('image/png');link.click();});
       })();`,
     howTo: ['Choose a QR code type and enter the required details.', 'Customize the size, colors, error correction or optional center logo.', 'Click Generate QR code and download the PNG.'],
     faq: [
+      { q: 'Do these QR codes expire?', a: 'No. The content is stored inside the code itself, so there is no expiry date or scan limit. If you encode a link, the linked page must stay online.' },
+      { q: 'Can I change the link after printing?', a: 'No. These are static QR codes. To use a new link, generate and print a new code.' },
       { q: 'Does this tool upload my content?', a: 'No. QR codes are generated in your browser. The content you enter and optional logo are not sent to Utoline.' },
       { q: 'Can I make a Wi-Fi QR code?', a: 'Yes. Select Wi-Fi, enter the network name and password, and choose the network security type. Scanning the code can help compatible devices join the network.' },
       { q: 'Why use high error correction with a logo?', a: 'A logo can cover part of the QR pattern. High error correction helps scanning tolerate some damage, but always test the finished QR code on multiple devices before printing.' }
